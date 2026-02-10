@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Janaa's Official Teddy Day Portal 🧸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Shadows+Into+Light&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mocha: #5D4037; --latte: #D7CCC8; --teddy: #8D6E63; --gold: #C5A059; --cream: #FFF9F0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: 'Poppins', sans-serif; background: var(--cream); overflow: hidden; height: 100vh; width: 100vw; 
+            background-image: radial-gradient(var(--latte) 0.5px, transparent 0.5px); background-size: 20px 20px;
+        }
+
+        /* Floating Teddy BG */
+        .teddy-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: hidden; }
+        .floating-teddy { position: absolute; font-size: 30px; opacity: 0.2; animation: float 10s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-10vh) rotate(360deg); } }
+
+        .page {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+            padding: 20px; text-align: center; background: rgba(255, 249, 240, 0.8);
+        }
+        .active { display: flex; animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .glass-panel { background: rgba(255, 255, 255, 0.9); border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(93, 64, 55, 0.2); width: 100%; border: 2px solid var(--latte); }
+        h1 { font-family: 'Dancing Script', cursive; color: var(--mocha); }
+        button { background: var(--mocha); color: white; border: none; padding: 12px 25px; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:disabled { background: #bbb; opacity: 0.5; }
+
+        /* Luxury Certificate */
+        #captureArea {
+            background: #fff; width: 100%; height: 82vh; padding: 20px; position: relative;
+            border: 8px double var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .cert-decoration { position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: 2px solid var(--gold); margin: 5px; pointer-events: none; }
+        .photo-ring { width: 60px; height: 60px; border-radius: 50%; border: 2.5px solid var(--gold); padding: 2px; margin: 0 5px; overflow: hidden; }
+        .photo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+        /* Signature Print Area */
+        #sig-image-on-cert { width: 80px; height: 40px; object-fit: contain; filter: contrast(150%); }
+
+        .biometric-zone { width: 85px; height: 85px; background: var(--latte); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 15px auto; transition: 0.3s; }
+        .biometric-zone.scanned { background: var(--gold); color: white; box-shadow: 0 0 15px var(--gold); }
+        
+        .exam-pad { background: white; border-top: 30px solid #dcdcdc; padding: 20px; height: 70vh; width: 100%; text-align: left; font-family: 'Shadows Into Light', cursive; overflow-y: auto; }
+        canvas { touch-action: none; background: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="teddy-bg" id="teddyBg"></div>
+
+    <section id="page1" class="page active" style="justify-content: center;">
+        <div class="glass-panel">
+            <div style="font-size: 50px;">🧸🔒</div>
+            <h1>Bobuuu's Key</h1>
+            <input type="password" id="passInput" placeholder="mottu" style="padding: 15px; border-radius: 10px; border: 2px solid var(--mocha); width: 80%; text-align: center; margin-top: 20px;">
+            <button onclick="checkPass()">Enter</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="glass-panel">
+            <h1>Kaise use karein? 📝</h1>
+            <p style="text-align: left; font-size: 0.85rem; line-height: 1.8; margin: 15px 0;">
+                1. Poora Letter scroll karke padhein.<br>
+                2. Application form fill karein.<br>
+                3. Camera mein 3 smiles capture karein.<br>
+                4. Sign karein aur Thumbprint scan karein.<br>
+                5. Aapka sign Certificate par print ho jayega!
+            </p>
+            <button onclick="nextPage(3)">Ji Bobuuu ♥️</button>
+        </div>
+    </section>
+
+    <section id="page3" class="page" style="justify-content: center;">
+        <h1 style="font-size: 2.5rem;">Happy Teddy Day! 🧸✨</h1>
+        <p>Mount Abu ↔ Jalandhar</p>
+        <button onclick="nextPage(4)">Open Letter 💌</button>
+    </section>
+
+    <section id="page4" class="page">
+        <div class="exam-pad" id="letterPad" onscroll="checkScroll()">
+            <div style="white-space: pre-wrap;">
+Happy Teddy Day Janaa🧸✨
+
+aur hnn babee yah koi chat gpt se nhi nikala hai hmm mene khudh ne likha hai mera baccha 🤍🌸 mera babe ✨💌 bobuuu hun mehnat karta hun apke liye perfect banaa hai naki kisi ko copy karna hai merii janaa ke liye sab kar raha hun sab sikh bhi raha hun haina bagooo 
+
+thoo thoo thoo shhh keep silent to me with your tukur tukur vali eyes se dekhte hue ♥️👀!!!
+
+Dur rehkar bhi meri bagoo mere itne paas hai ki kabhi kabh mera na apne phone ki screen ko ese ese hug karne ka mann karta hai na aur janaa me karta bhi hu literally janaa mera momos 🐼🍭.
+
+sach bolu toh teddy dekhte hi mujhe sirf mera chickuuuuuu yaad aata hai 🧸💗 ki itna soft sa dil itni pyaari hasi aur itni si si shakal ek dum meri rasmalai jaisi sweet honeypie 🍯🌷 kabhi kabhi lagta hai janaa apko na bhagwan ne extra cute bana diya aur mujhe bhej diya sambhalne ke liye 🐥✨ little babe big bodyguard hee hee flexxxxx yeahhhhhhh 🥳😁
+
+Mera baccha, LDR thoda mushkil hai lekin yeh tho janaa aur bobuu hai haina aur pata hai jab mera babe 
+
+“hieee bobuuuu 🥺♥️”
+
+ bhi bhej deta hai na, toh pura din theek ho jaata hai 🤍💌 mera momos jab gussa hota hai toh bilkul motii teddy jaisa lagta hai suarrrrrrrrrrrrrr 🐖🪷👀 par phir bhi sabse pyaara hai aur jab mera chickuuuuuu mujhe roast karta hai na tho hasi bhi aati hai aur pyaar bhi double ho jaata hai bagoooo merii sonii shuwani 
+
+mmmmmmmhhhhhhhhwwwwwwwaaaaaaaaaaa ❤️ 💋 😭 ❤️ 
+
+Kabhi kabhi raat ko sochte hue bas itna feel hota hai ki kaash mera baccha yahin paas hota, aur main bina kuch bole bas tight sa hug de pata 🧸♥️ mera babe mera comfy comfy pillow bhi hai aur mera cuddle vala gudda bhi 🌛🍬
+
+Baccha main promise karta hoon agla Teddy Day main khud aaunga aur mera momos ko itna tight hug karunga ki saari dooriyan sharma jaayengi 🌸🤍 mera chickuuuuuu sirf mera hai aur hamesha mera hi rahega ✨💟
+
+Happy First Teddy Day meri jaana mera baccha mera babe mera momos mera chickuuuuuu 🧸♥️🌷 even though we are 800kms apart you're always right here.
+
+This Teddy Day, I wanted to make things "official". You aren't just my girlfriend; you're my best friend and my constant my family my wife. 
+
+So get ready to sign some paperwork at bobuuu's world?
+        
+        
+            </div>
+        </div>
+        <button id="letterNext" onclick="nextPage(5)" disabled>Go to Form 📝</button>
+    </section>
+
+    <section id="page5" class="page">
+        <div class="exam-pad" oninput="validateForm()">
+            <h2>Legal Form 🧸</h2>
+            <div style="margin-top: 10px;"><p>1. Favorite Panda?</p><input type="text" id="q1" style="width:100%; border:none; border-bottom:1px solid #000; outline:none;"></div>
+            <div style="margin-top: 10px;"><p>2. Promise to stay?</p><input type="text" id="q2" style="width:100%; border:none; border-bottom:1px solid #000; outline:none;"></div>
+            <div style="margin-top: 10px;"><p>3. Bobuuu's Gift?</p><input type="text" id="q3" style="width:100%; border:none; border-bottom:1px solid #000; outline:none;"></div>
+            <div style="margin-top: 10px;"><p>4. Jalandhar-Abu Trip?</p><input type="text" id="q4" style="width:100%; border:none; border-bottom:1px solid #000; outline:none;"></div>
+            <div style="margin-top: 10px;"><p>5. Whose Wife Forever?</p><input type="text" id="q5" style="width:100%; border:none; border-bottom:1px solid #000; outline:none;"></div>
+        </div>
+        <button id="formNext" onclick="nextPage(6)" disabled>Submit 🌸</button>
+    </section>
+
+    <section id="page6" class="page">
+        <video id="video" autoplay playsinline style="width: 100%; border-radius: 20px;"></video>
+        <h2 id="roast" style="font-family: 'Dancing Script'; margin-top: 10px;">Smile for Bobuuu!</h2>
+        <button id="snapBtn" onclick="takePhotos()">Capture 📸</button>
+    </section>
+
+    <section id="page7" class="page">
+        <div class="glass-panel">
+            <h1>Final Steps 🧸</h1>
+            <p>1. Draw Digital Sign:</p>
+            <canvas id="sig-canvas" width="300" height="150" style="border: 2px dashed var(--mocha); border-radius: 10px; width: 100%;"></canvas>
+            
+            <p style="margin-top: 10px;">2. Thumbprint Scan:</p>
+            <div class="biometric-zone" id="thumbBtn" onclick="scanThumb()">☝️</div>
+            
+            <button id="certBtn" onclick="generateCert()" disabled>Print Certificate 📜</button>
+        </div>
+    </section>
+
+    <section id="page8" class="page" style="padding: 10px;">
+        <div id="captureArea">
+            <div class="cert-decoration"></div>
+            <div style="font-size: 30px;">🧸🏆🧸</div>
+            <h1 style="font-family: 'Playfair Display'; color: var(--gold); font-size: 1.8rem;">Certificate of Love</h1>
+            <p style="font-size: 0.7rem; letter-spacing: 2px;">OFFICIAL TEDDY DAY EDITION</p>
+            
+            <p style="margin: 10px 0; font-size: 0.8rem;">​This document officially certifies that the distance of 800 KMs between Jalandhar and Abu Road has been rendered irrelevant by the power of true love. As of 24th December 2024, the parties mentioned above are legally bound by "Tukur-Tukur" eyes, infinite hugs, and endless lovee.<br><br><b>
+​Status:</b> His officially Wife, Best Friend, and Constant.<br><b><i>
+​Valid Forever & Always</b></i>  </p>
+            <h2 style="font-family: 'Playfair Display'; font-size: 1.4rem;">Amithi Sujal Lakhara</h2>
+            
+            <div style="display: flex; margin: 15px 0;" id="luxury-gallery"></div>
+            
+            <p style="font-family: 'Dancing Script'; font-size: 1rem; color: var(--mocha);">"You're my forever comfy pillow."</p>
+            <div style="width: 85%; border-top: 1.5px solid var(--gold); margin: 15px 0;"></div>
+            
+            <div style="display: flex; justify-content: space-between; width: 90%; align-items: flex-end;">
+                <div style="text-align: center;">
+                    <img id="sig-image-on-cert" src="" alt="Sign">
+                    <p style="font-size: 0.6rem; border-top: 1px solid #ccc; padding-top: 3px;">SIGNED BY JANAA</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-size: 0.8rem; font-weight: bold; color: var(--gold);">24 DEC 2024</p>
+                    <p style="font-size: 0.6rem; border-top: 1px solid #ccc; padding-top: 3px;">SINCE OUR FIRST DAY</p>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button onclick="downloadCert()">📥 Download</button>
+            <button onclick="shareWA()" style="background: #25D366;">📲 Share</button>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        let photos = [];
+        let hasThumb = false;
+        let hasSigned = false;
+
+        function createTeddies() {
+            const container = document.getElementById('teddyBg');
+            for(let i=0; i<15; i++) {
+                const t = document.createElement('div'); t.className = 'floating-teddy';
+                t.innerHTML = '🧸'; t.style.left = Math.random() * 100 + 'vw';
+                t.style.animationDelay = Math.random() * 5 + 's'; container.appendChild(t);
+            }
+        }
+        createTeddies();
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            if(num === 7) initSignature();
+        }
+
+        function checkPass() {
+            if(document.getElementById('passInput').value.toLowerCase() === 'mottu') nextPage(2);
+            else alert("Password galat hai Janaa! 🥺");
+        }
+
+        function checkScroll() {
+            const pad = document.getElementById('letterPad');
+            if(pad.scrollHeight - pad.scrollTop <= pad.clientHeight + 40) document.getElementById('letterNext').disabled = false;
+        }
+
+        function validateForm() {
+            if(document.getElementById('q1').value.length > 2 && document.getElementById('q5').value.length > 2) document.getElementById('formNext').disabled = false;
+        }
+
+        async function takePhotos() {
+            document.getElementById('snapBtn').style.display = 'none';
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+            const video = document.getElementById('video'); video.srcObject = stream;
+            for(let i=0; i<3; i++) {
+                await new Promise(r => setTimeout(r, 2000));
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0);
+                photos.push(canvas.toDataURL('image/png'));
+                document.getElementById('roast').innerText = `Smile... ${i+1}/3`;
+            }
+            stream.getTracks().forEach(t => t.stop());
+            nextPage(7);
+        }
+
+        function initSignature() {
+            const canvas = document.getElementById('sig-canvas');
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+
+            const start = (e) => { 
+                drawing = true; 
+                ctx.beginPath(); 
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                ctx.moveTo(x, y); 
+            };
+            const move = (e) => { 
+                if(!drawing) return; 
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                ctx.lineTo(x, y); ctx.stroke(); 
+                hasSigned = true; 
+                checkFinal(); 
+            };
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); start(e); });
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); move(e); });
+            window.addEventListener('mouseup', () => drawing = false);
+            window.addEventListener('touchend', () => drawing = false);
+        }
+
+        function scanThumb() {
+            document.getElementById('thumbBtn').classList.add('scanned');
+            document.getElementById('thumbBtn').innerHTML = "✅";
+            hasThumb = true;
+            checkFinal();
+        }
+
+        function checkFinal() {
+            if(hasSigned && hasThumb) document.getElementById('certBtn').disabled = false;
+        }
+
+        function generateCert() {
+            // Transfer Signature to Image
+            const canvas = document.getElementById('sig-canvas');
+            document.getElementById('sig-image-on-cert').src = canvas.toDataURL();
+            
+            const gal = document.getElementById('luxury-gallery'); gal.innerHTML = "";
+            photos.forEach(src => {
+                const ring = document.createElement('div'); ring.className = "photo-ring";
+                ring.innerHTML = `<img src="${src}">`; gal.appendChild(ring);
+            });
+            nextPage(8);
+        }
+
+        function downloadCert() {
+            html2canvas(document.querySelector("#captureArea")).then(canvas => {
+                const link = document.createElement('a'); link.download = 'TeddyDay_Love.png';
+                link.href = canvas.toDataURL(); link.click();
+            });
+        }
+
+        function shareWA() {
+            window.open(`https://wa.me/916377775647?text=Bobuuu! I signed humara certificate! ❤️🧸`);
+        }
+    </script>
+</body>
+</html>
